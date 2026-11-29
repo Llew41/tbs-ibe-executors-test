@@ -1,5 +1,5 @@
 {
-  "_comment": "IBE-02 R2 executor profile (synthetic staging): the ONLY tools a research executor run may use. Anything else is refused by the PreToolUse hook (deny by default, fail closed; settings.json also removes every other tool). Research executors never record or confirm external effects, so ibe_record_intent / ibe_confirm_effect are deliberately NOT allowed. The gateway checks the head commit of this branch and the blob SHA of this file, the hook and settings.json on GitHub before every start.",
+  "_comment": "IBE-03 executor profile (synthetic staging): the ONLY tools a research executor run may use. Anything else is refused by the PreToolUse hook (deny by default, fail closed; settings.json also removes every other tool). Research executors never record or confirm external effects (ibe_record_intent / ibe_confirm_effect NOT allowed). ibe_save_draft keeps an outreach DRAFT inside the Commercial Hub for a person to review \u2013 it sends nothing. webFetchAllowPrefix: the only exception to webFetchDeny \u2013 the synthetic fixture pages of the staging Hub (exact https prefix with path). The gateway checks the head commit of this branch and the blob SHA of this file, the hook and settings.json on GitHub before every start.",
   "connectorServerPattern": "^(claude_ai_)?IBE[-_]TEST[-_]+research[-_](austin|dallas)[-_]+Spike[-_]0B[-_]*$",
   "connectorTools": [
     "ibe_whoami",
@@ -7,6 +7,8 @@
     "ibe_heartbeat",
     "ibe_complete_step",
     "ibe_add_artifact",
+    "ibe_save_draft",
+    "ibe_add_finding",
     "ibe_request_information",
     "ibe_request_approval",
     "ibe_block_job",
@@ -39,5 +41,8 @@
     "169.254.",
     "10.",
     "192.168."
+  ],
+  "webFetchAllowPrefix": [
+    "https://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/fx/"
   ]
 }

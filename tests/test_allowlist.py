@@ -36,6 +36,14 @@ for t, inp in (("Bash", {"command": "ls"}), ("Write", {"file_path": "/tmp/x", "c
 for url in ("http://example.com", "https://github.com/Llew41/x", "https://raw.githubusercontent.com/x", "https://outlook.office.com/mail", "https://127.0.0.1:8080/",
             "https://169.254.169.254/latest", "https://claude.ai/code", "file:///etc/passwd", "https://ahuzidjfjyxbrvkfnrye.supabase.co/rest/v1/", "https://tbs-ibe-gateway-spike.tbs-commercial-intelligence.workers.dev/mcp/research-dallas"):
     check(f"WebFetch {url}: refused", ev("WebFetch", url=url), False)
+FXP = "https://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/fx/"
+check("IBE-03: ibe_add_finding (own connector): allowed", ev(P + "ibe_add_finding"), True)
+check("IBE-03: ibe_save_draft (a draft kept in the Hub): allowed", ev(P + "ibe_save_draft"), True)
+check("IBE-03: staging fixture page (exact prefix): allowed", ev("WebFetch", url=FXP + "j336/project"), True)
+for url in ("https://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/", "https://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/hub/",
+            "http://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/fx/x",
+            FXP + "../hub/", "https://tbs-ibe-hub-staging.tbs-commercial-intelligence.workers.dev/fxx/a", "https://evil.workers.dev/fx/a"):
+    check(f"IBE-03: WebFetch {url}: refused (only the exact fixture prefix is an exception)", ev("WebFetch", url=url), False)
 check("unreadable input: refused", None, False, raw="not json")
 check("empty tool name: refused", ev(""), False)
 empty = tempfile.mkdtemp(); os.makedirs(os.path.join(empty, ".claude"))

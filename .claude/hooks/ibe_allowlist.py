@@ -35,6 +35,10 @@ def main():
         if tool == "WebFetch":
             url = str((event.get("tool_input") or {}).get("url") or "").lower()
             host = re.sub(r"^[a-z]+://", "", url).split("/")[0]
+            # the only exception to webFetchDeny: an exact https prefix including its path (e.g. the staging fixture pages); a host such as
+            # "<allowed host>.evil.example" or the same host with another path never matches
+            if any(url.startswith(p_.lower()) and p_.lower().startswith("https://") and p_.count("/") >= 4 for p_ in prof.get("webFetchAllowPrefix", [])) and ".." not in url:
+                sys.exit(0)
             if not url.startswith("https://") or any(host == d.rstrip(".") or host.endswith("." + d.rstrip(".")) or host.startswith(d) for d in prof.get("webFetchDeny", [])):
                 deny(f"WebFetch to {host or 'this address'} is not allowed (public https sources only)")
         sys.exit(0)
