@@ -1,0 +1,43 @@
+{
+  "_comment": "IBE-02 R2 executor profile (synthetic staging): the ONLY tools a research executor run may use. Anything else is refused by the PreToolUse hook (deny by default, fail closed; settings.json also removes every other tool). Research executors never record or confirm external effects, so ibe_record_intent / ibe_confirm_effect are deliberately NOT allowed. The gateway checks the head commit of this branch and the blob SHA of this file, the hook and settings.json on GitHub before every start.",
+  "connectorServerPattern": "^(claude_ai_)?IBE[-_]TEST[-_]+research[-_](austin|dallas)[-_]+Spike[-_]0B[-_]*$",
+  "connectorTools": [
+    "ibe_whoami",
+    "ibe_claim_job",
+    "ibe_heartbeat",
+    "ibe_complete_step",
+    "ibe_add_artifact",
+    "ibe_request_information",
+    "ibe_request_approval",
+    "ibe_block_job",
+    "ibe_fail_job",
+    "ibe_release_job",
+    "ibe_complete_job",
+    "ibe_end_run"
+  ],
+  "builtinTools": [
+    "ToolSearch",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "webFetchDeny": [
+    "github.com",
+    "api.github.com",
+    "raw.githubusercontent.com",
+    "githubusercontent.com",
+    "claude.ai",
+    "anthropic.com",
+    "supabase.co",
+    "supabase.com",
+    "workers.dev",
+    "pages.dev",
+    "outlook.",
+    "office.com",
+    "sharepoint.com",
+    "localhost",
+    "127.0.0.1",
+    "169.254.",
+    "10.",
+    "192.168."
+  ]
+}

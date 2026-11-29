@@ -21,3 +21,13 @@ The executor's identity, team and allowed job kinds and effects are enforced by 
 The first live run showed tools the static profile did not cover: the built-in `github` server (~50 tools), the servers of the
 account's installed `data` plugin, and built-in tools such as Workflow, SendMessage, ListAgents and the MCP resource readers.
 The executor reported them without calling them. All of them are now in `permissions.deny` of every profile (90 / 92 rules).
+
+## IBE-02 R2 staging (2026-11-29) – allow-list hook
+- `.claude/settings.json` now also runs a **PreToolUse hook on every tool call** (`.claude/hooks/ibe_allowlist.py`, matcher `*`): deny by
+  default, only the executor's own gateway connector tools listed in `.claude/ibe_profile.json`, ToolSearch, WebSearch and https WebFetch to
+  public hosts. A hook that cannot run exits 2 (= the call is blocked). `disableAllHooks` was removed. The 99 deny rules stay.
+- Research executors may not call `ibe_record_intent` / `ibe_confirm_effect` (no external effects for research).
+- The gateway verifies, before every start, the head commit of `main` and the blob SHA of the profile, the hook and settings.json.
+- `EXECUTOR_PROMPT.md` = the R2 staging prompt: controlled negative attempts (the hook must refuse them), job loop with heartbeat /
+  release on cancel or engine off, idempotent completion check.
+- `tests/test_allowlist.py` – unit test of the hook (`ALLOWLIST_TEST PASS`); `tests/check_settings.py` – static check.
