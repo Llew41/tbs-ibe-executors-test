@@ -1,6 +1,6 @@
 # TBS IBE – test executors (Spike 0C)
 
-Private repository used ONLY by the synthetic test executors of the TBS Intelligent Bid Execution Engine (IBE-02 spike).
+Test repository (public since IBE-02 R2, approved by Wellington 2026-11-29, so the gateway can verify it without a token) used ONLY by the synthetic test executors of the TBS Intelligent Bid Execution Engine (IBE-02 spike).
 It holds no commercial data, no credentials, no code from other TBS repositories, and is the single repository of the
 test routines (Claude Code cloud scheduled tasks with an API trigger).
 
