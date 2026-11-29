@@ -97,8 +97,20 @@
       "mcp__plugin_data_databricks",
       "mcp__plugin_data_definite",
       "mcp__plugin_data_hex",
-      "mcp__plugin_data_snowflake"
+      "mcp__plugin_data_snowflake",
+      "mcp__github__*",
+      "mcp__plugin_data_snowflake__*",
+      "mcp__plugin_data_databricks__*",
+      "mcp__plugin_data_bigquery__*",
+      "mcp__plugin_data_hex__*",
+      "mcp__plugin_data_amplitude__*",
+      "mcp__plugin_data_amplitude-eu__*",
+      "mcp__plugin_data_atlassian__*",
+      "mcp__plugin_data_definite__*"
     ],
     "disableBypassPermissionsMode": "disable"
+  },
+  "enabledPlugins": {
+    "data@anthropic-plugin-directory": false
   }
 }
