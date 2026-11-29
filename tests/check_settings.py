@@ -2,7 +2,7 @@
 """Static check of the executor settings profiles: valid JSON, Artifact off, the required deny rules present, web only where allowed."""
 import json, sys, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); bad = []
-must = ["Bash", "Write", "Edit", "Read", "Agent", "Skill", "CronCreate", "ScheduleWakeup", "RemoteTrigger", "Artifact", "mcp__claude-code-remote", "mcp__claude-artifacts", "mcp__Supabase", "mcp__Supabase_TBS_Executive", "mcp__Composio"]
+must = ["Bash", "Write", "Edit", "Read", "Agent", "Skill", "CronCreate", "ScheduleWakeup", "RemoteTrigger", "Artifact", "mcp__claude-code-remote", "mcp__claude-artifacts", "mcp__Supabase", "mcp__Supabase_TBS_Executive", "mcp__Composio", "mcp__github", "Workflow", "SendMessage", "ListAgents", "ReadMcpResourceTool"]
 for name, web in [(".claude/settings.json", True), ("roles/research.settings.json", True), ("roles/no-web.settings.json", False)]:
     s = json.load(open(os.path.join(root, name))); deny = s["permissions"]["deny"]
     if s.get("enableArtifact") is not False: bad.append(f"{name}: enableArtifact must be false")

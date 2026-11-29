@@ -16,3 +16,8 @@ test routines (Claude Code cloud scheduled tasks with an API trigger).
 - `tests/check_settings.py` – static check of the profiles.
 
 The executor's identity, team and allowed job kinds and effects are enforced by the gateway (Cloudflare Worker), not here.
+
+## Live finding (Spike 0C, 2026-11-29)
+The first live run showed tools the static profile did not cover: the built-in `github` server (~50 tools), the servers of the
+account's installed `data` plugin, and built-in tools such as Workflow, SendMessage, ListAgents and the MCP resource readers.
+The executor reported them without calling them. All of them are now in `permissions.deny` of every profile (90 / 92 rules).
